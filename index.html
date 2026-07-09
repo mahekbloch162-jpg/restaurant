@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron Soul — Luxury Indian Dining</title>
+<meta name="description" content="Saffron Soul — a premium Indian restaurant experience.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css">
+
+<style>
+/* ===================================================================
+   SAFFRON SOUL — DESIGN TOKENS (v2 palette: maroon / copper / teal)
+=================================================================== */
+:root{
+  --cream:#FAF4EC;
+  --cream-deep:#F1E3D2;
+  --beige:#E6D3B8;
+  --gold:#C1793B;       /* copper accent (was gold) */
+  --gold-light:#E8AD73; /* light copper */
+  --gold-deep:#8C5A24;  /* deep copper */
+  --olive:#1F5C4E;      /* deep teal (was olive) */
+  --olive-deep:#123B31; /* darker teal */
+  --charcoal:#3B1220;   /* deep maroon (was charcoal/black) */
+  --charcoal-2:#4A1729; /* lighter maroon */
+  --ink:#2A2018;
+  --ink-soft:#6b6353;
+  --white:#FFFDF8;
+  --shadow-lg: 0 30px 80px -30px rgba(59,18,32,0.45);
+  --ease-luxe: cubic-bezier(.22,1,.36,1);
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:'Jost', sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:default;
+}
+h1,h2,h3,h4,.display{
+  font-family:'Playfair Display', serif;
+  color:var(--ink);
+  line-height:1.08;
+  margin:0;
+}
+a{ color:inherit; text-decoration:none; }
+img{ display:block; max-width:100%; }
+ul{ list-style:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+::selection{ background:var(--gold); color:var(--white); }
+.container{ max-width:1240px; margin:0 auto; padding:0 6vw; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:0.75rem; letter-spacing:0.32em; text-transform:uppercase;
+  color:var(--gold-deep); font-weight:600; margin-bottom:16px;
+}
+.eyebrow::before, .eyebrow::after{ content:''; width:26px; height:1px; background:var(--gold-deep); }
+.section-pad{ padding:130px 0; position:relative; }
+.gold-text{ color:var(--gold); }
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:16px 34px; border-radius:2px; font-size:0.85rem;
+  letter-spacing:0.12em; text-transform:uppercase; font-weight:600;
+  position:relative; overflow:hidden; isolation:isolate; z-index:1;
+  transition: color .45s var(--ease-luxe), border-color .45s ease;
+}
+.btn::before{
+  content:''; position:absolute; inset:0; z-index:-1;
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .5s var(--ease-luxe);
+}
+.btn:hover::before{ transform:scaleX(1); }
+.btn-gold{ background:var(--gold); color:var(--white); }
+.btn-gold::before{ background:var(--charcoal); }
+.btn-gold:hover{ color:var(--gold-light); }
+.btn-line{ border:1px solid rgba(250,244,236,0.5); color:var(--cream); }
+.btn-line::before{ background:var(--cream); }
+.btn-line:hover{ color:var(--charcoal); }
+.btn-dark{ border:1px solid var(--ink); color:var(--ink); }
+.btn-dark::before{ background:var(--ink); }
+.btn-dark:hover{ color:var(--cream); }
+
+/* ===================== CURSOR GLOW ===================== */
+#cursorGlow{
+  position:fixed; top:0; left:0; width:420px; height:420px;
+  border-radius:50%; pointer-events:none; z-index:9999;
+  background:radial-gradient(circle, rgba(193,121,59,0.18), rgba(193,121,59,0) 70%);
+  transform:translate(-50%,-50%);
+  will-change:transform;
+}
+@media (hover:none){ #cursorGlow{ display:none; } }
+
+/* ===================== LOADER ===================== */
+#loader{
+  position:fixed; inset:0; z-index:99999;
+  background:var(--charcoal);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:22px;
+}
+#loader .mark{
+  font-family:'Playfair Display', serif; font-size:clamp(2.2rem,6vw,3.4rem);
+  color:var(--cream); letter-spacing:0.05em; display:flex; overflow:hidden;
+}
+#loader .mark span{ display:inline-block; transform:translateY(110%); }
+#loader .sub{ color:var(--gold-light); letter-spacing:0.4em; font-size:0.72rem; text-transform:uppercase; opacity:0; }
+#loader .bar{ width:220px; height:1px; background:rgba(250,244,236,0.18); position:relative; overflow:hidden; }
+#loader .bar span{ position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--gold-light); }
+#loader .ring{
+  position:absolute; width:120px; height:120px; border-radius:50%;
+  border:1px solid rgba(193,121,59,0.35); opacity:0;
+}
+
+/* ===================== NAVBAR (glass) ===================== */
+header.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:26px 6vw;
+  transition: padding .4s var(--ease-luxe), background .4s ease, box-shadow .4s ease;
+}
+header.navbar.scrolled{
+  padding:14px 6vw;
+  background:rgba(59,18,32,0.55);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 10px 40px -20px rgba(0,0,0,0.5);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.logo{
+  font-family:'Playfair Display', serif; font-size:1.4rem; color:var(--cream);
+  display:flex; align-items:center; gap:10px; letter-spacing:0.02em;
+}
+.logo i{ color:var(--gold-light); }
+nav.links ul{ display:flex; gap:2.4rem; }
+nav.links a{
+  font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase;
+  color:var(--cream); position:relative; padding-bottom:4px; opacity:0.88;
+}
+nav.links a::after{
+  content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold-light);
+  transition:width .35s var(--ease-luxe);
+}
+nav.links a:hover{ opacity:1; }
+nav.links a:hover::after{ width:100%; }
+.nav-cta{
+  border:1px solid var(--gold-light); color:var(--cream); padding:11px 22px;
+  font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px;
+  transition:all .4s var(--ease-luxe);
+}
+.nav-cta:hover{ background:var(--gold); border-color:var(--gold); color:var(--white); }
+.burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.burger span{ width:26px; height:1.5px; background:var(--cream); }
+
+/* ===================== HERO ===================== */
+.hero{
+  position:relative; height:100vh; min-height:680px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--charcoal);
+}
+.hero-bg-wrap{ position:absolute; inset:-10% -5%; z-index:0; }
+.hero-bg{
+  position:absolute; inset:0; background-size:cover; background-position:center;
+  background-image:linear-gradient(180deg, rgba(35,10,18,0.6), rgba(35,10,18,0.88) 70%, rgba(35,10,18,1)),
+    url('https://images.unsplash.com/photo-1774989423979-6a7bf5add3f0?fm=jpg&q=80&w=2200&auto=format&fit=crop');
+  will-change:transform;
+}
+#particleField{ position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.particle{
+  position:absolute; border-radius:50%; background:var(--gold-light);
+  opacity:0.5; filter:blur(0.5px);
+}
+.hero-content{ position:relative; z-index:3; text-align:center; padding:0 6vw; max-width:900px; }
+.hero .eyebrow{ color:var(--gold-light); justify-content:center; }
+.hero .eyebrow::before, .hero .eyebrow::after{ background:var(--gold-light); }
+.hero h1{
+  font-size:clamp(2.8rem, 8vw, 6.2rem); color:var(--cream); overflow:hidden;
+}
+.hero h1 .line{ display:block; overflow:hidden; }
+.hero h1 .line span{ display:inline-block; transform:translateY(115%); }
+.hero h1 em{ font-style:italic; color:var(--gold-light); }
+.hero p{
+  max-width:520px; margin:26px auto 40px; color:rgba(250,244,236,0.78);
+  font-size:1.06rem; line-height:1.8;
+}
+.hero-ctas{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+.hero-scroll{
+  position:absolute; bottom:36px; left:50%; transform:translateX(-50%); z-index:3;
+  display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--cream); opacity:0.7;
+}
+.hero-scroll .line{ width:1px; height:46px; background:linear-gradient(180deg, var(--gold-light), transparent); position:relative; overflow:hidden; }
+.hero-scroll .line::after{
+  content:''; position:absolute; top:-40%; left:0; width:100%; height:40%; background:var(--cream);
+  animation:scrollDown 1.8s ease infinite;
+}
+@keyframes scrollDown{ 0%{ top:-40%; } 100%{ top:100%; } }
+.hero-scroll span{ font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; }
+
+.hero-steam{ position:absolute; z-index:2; opacity:0.3; pointer-events:none; }
+.hero-steam path{ stroke:rgba(250,244,236,0.5); stroke-width:1.6; fill:none; stroke-linecap:round; }
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal{ opacity:0; transform:translateY(40px); transition:opacity .9s var(--ease-luxe), transform .9s var(--ease-luxe); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ===================== ABOUT ===================== */
+.about{ background:var(--cream); }
+.about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; }
+.about-imgs{ position:relative; height:520px; }
+.about-imgs img{
+  position:absolute; border-radius:6px; object-fit:cover; box-shadow:var(--shadow-lg);
+}
+.about-imgs .img-a{ width:72%; height:78%; top:0; left:0; z-index:2; }
+.about-imgs .img-b{
+  width:52%; height:46%; bottom:0; right:0; z-index:3;
+  border:8px solid var(--cream); box-shadow:0 24px 50px -20px rgba(59,18,32,0.5);
+}
+.about-imgs .frame{
+  position:absolute; inset:26px -26px -26px 26px; border:1px solid var(--gold); z-index:1; border-radius:6px;
+}
+.about-copy h2{ font-size:clamp(2.1rem, 4vw, 3.1rem); margin-bottom:22px; }
+.about-copy p{ color:var(--ink-soft); line-height:1.9; font-size:1.02rem; margin-bottom:16px; }
+.about-stats{ display:flex; gap:48px; margin-top:38px; flex-wrap:wrap; }
+.about-stats .stat b{
+  font-family:'Playfair Display', serif; font-size:2.4rem; color:var(--gold-deep); display:block;
+}
+.about-stats .stat span{ font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); }
+
+/* ===================== MENU ===================== */
+.menu{ background:var(--charcoal); color:var(--cream); position:relative; }
+.menu::before{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 15% 10%, rgba(193,121,59,0.1), transparent 40%),
+             radial-gradient(circle at 85% 90%, rgba(31,92,78,0.18), transparent 45%);
+  pointer-events:none;
+}
+.menu .section-head{ max-width:640px; margin:0 auto 60px; text-align:center; position:relative; }
+.menu .eyebrow{ justify-content:center; color:var(--gold-light); }
+.menu .eyebrow::before,.menu .eyebrow::after{ background:var(--gold-light); }
+.menu h2{ color:var(--cream); font-size:clamp(2.1rem,4vw,3.2rem); }
+.menu .section-head p{ color:rgba(250,244,236,0.68); margin-top:16px; line-height:1.8; }
+
+.menu-filters{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:52px; position:relative; }
+.mf-btn{
+  padding:10px 22px; border-radius:30px; border:1px solid rgba(250,244,236,0.22);
+  color:rgba(250,244,236,0.75); font-size:0.8rem; letter-spacing:0.05em;
+  transition:all .3s ease;
+}
+.mf-btn.active, .mf-btn:hover{ background:var(--gold); border-color:var(--gold); color:var(--white); }
+
+.menu-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:30px; position:relative;
+}
+.dish-card{
+  background:rgba(250,244,236,0.03);
+  border:1px solid rgba(250,244,236,0.08);
+  border-radius:8px; overflow:hidden; position:relative;
+  transition:transform .5s var(--ease-luxe), border-color .5s ease, box-shadow .5s ease;
+}
+.dish-card:hover{ transform:translateY(-10px); border-color:rgba(193,121,59,0.5); box-shadow:0 30px 60px -30px rgba(0,0,0,0.7); }
+.dish-media{ position:relative; height:250px; overflow:hidden; }
+.dish-media img{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease-luxe); }
+.dish-card:hover .dish-media img{ transform:scale(1.12); }
+.dish-media::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 50%, rgba(20,7,12,0.85)); }
+.dish-body{ padding:22px 24px 26px; }
+.dish-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.dish-top h3{ color:var(--cream); font-size:1.28rem; }
+.dish-price{ font-family:'Playfair Display', serif; color:var(--gold-light); font-size:1.15rem; white-space:nowrap; }
+.dish-body p{ color:rgba(250,244,236,0.58); font-size:0.9rem; line-height:1.65; margin-top:8px; }
+.dish-tags{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.dish-tags span{
+  font-size:0.66rem; letter-spacing:0.06em; text-transform:uppercase;
+  background:rgba(31,92,78,0.22); border:1px solid rgba(31,92,78,0.4);
+  padding:4px 10px; border-radius:20px; color:#a9d6c9;
+}
+
+/* ===================== GALLERY ===================== */
+.gallery{ background:var(--cream-deep); }
+.gallery-grid{
+  display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:160px; gap:14px;
+}
+.g-item{ position:relative; overflow:hidden; border-radius:6px; cursor:pointer; }
+.g-item img{ width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease-luxe), filter .5s ease; }
+.g-item:hover img{ transform:scale(1.14); filter:brightness(0.7); }
+.g-item::after{
+  content:attr(data-label); position:absolute; left:16px; bottom:-30px; z-index:2;
+  color:var(--cream); font-family:'Playfair Display',serif; font-size:1rem;
+  transition:bottom .4s var(--ease-luxe);
+}
+.g-item:hover::after{ bottom:14px; }
+.g-item.g-tall{ grid-row:span 2; }
+.g-item.g-wide{ grid-column:span 2; }
+
+/* ===================== REVIEWS ===================== */
+.reviews{ background:var(--olive-deep); color:var(--cream); position:relative; overflow:hidden; }
+.reviews::before{
+  content:'"'; position:absolute; top:-40px; left:6vw; font-family:'Playfair Display',serif;
+  font-size:22rem; color:rgba(250,244,236,0.04); line-height:1; pointer-events:none;
+}
+.reviews .eyebrow{ justify-content:center; color:var(--gold-light); }
+.reviews .eyebrow::before,.reviews .eyebrow::after{ background:var(--gold-light); }
+.reviews h2{ color:var(--cream); text-align:center; }
+.review-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:60px; }
+.review-card{
+  background:rgba(250,244,236,0.06); border:1px solid rgba(250,244,236,0.14);
+  border-radius:8px; padding:32px 28px; transition:transform .4s var(--ease-luxe), background .4s ease;
+}
+.review-card:hover{ transform:translateY(-8px); background:rgba(250,244,236,0.1); }
+.review-stars{ color:var(--gold-light); letter-spacing:3px; margin-bottom:16px; font-size:0.9rem; }
+.review-card p{ font-size:0.98rem; line-height:1.8; opacity:0.9; }
+.review-person{ display:flex; align-items:center; gap:12px; margin-top:22px; }
+.review-avatar{
+  width:42px; height:42px; border-radius:50%; background:var(--gold);
+  display:flex; align-items:center; justify-content:center; color:var(--white);
+  font-family:'Playfair Display',serif; font-weight:700;
+}
+.review-name{ font-family:'Playfair Display',serif; font-size:0.98rem; }
+.review-role{ font-size:0.72rem; opacity:0.6; letter-spacing:0.05em; text-transform:uppercase; }
+
+/* ===================== RESERVATION ===================== */
+.reserve{ background:var(--cream); position:relative; }
+.reserve-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+.reserve-art{ position:relative; height:560px; border-radius:8px; overflow:hidden; box-shadow:var(--shadow-lg); }
+.reserve-art img{ width:100%; height:100%; object-fit:cover; }
+.reserve-art::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 60%, rgba(35,10,18,0.75)); }
+.reserve-art .quote{
+  position:absolute; left:26px; right:26px; bottom:26px; color:var(--cream);
+  font-family:'Playfair Display', serif; font-style:italic; font-size:1.2rem; line-height:1.5;
+}
+.reserve-form{ background:var(--white); border:1px solid var(--beige); border-radius:8px; padding:44px; box-shadow:var(--shadow-lg); }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+.field{ position:relative; margin-bottom:18px; }
+.field label{ display:block; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.field input, .field select, .field textarea{
+  width:100%; padding:14px 16px; border:1px solid var(--beige); border-radius:4px;
+  font-family:'Jost',sans-serif; font-size:0.95rem; color:var(--ink); background:var(--cream);
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(193,121,59,0.18);
+}
+.reserve-submit{ width:100%; justify-content:center; margin-top:6px; }
+.form-note{ font-size:0.8rem; color:var(--ink-soft); margin-top:14px; text-align:center; }
+#toast{
+  position:fixed; bottom:30px; left:50%; transform:translate(-50%, 140%);
+  background:var(--charcoal); color:var(--cream); padding:16px 26px; border-radius:6px;
+  display:flex; align-items:center; gap:12px; z-index:9000; box-shadow:var(--shadow-lg);
+  transition:transform .5s var(--ease-luxe); border:1px solid rgba(193,121,59,0.4);
+}
+#toast.show{ transform:translate(-50%, 0); }
+#toast i{ color:var(--gold-light); }
+
+/* ===================== CONTACT ===================== */
+.contact{ background:var(--charcoal); color:var(--cream); }
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+.contact-info .eyebrow{ color:var(--gold-light); }
+.contact-info .eyebrow::before,.contact-info .eyebrow::after{ background:var(--gold-light); }
+.contact-info h2{ color:var(--cream); font-size:clamp(2rem,4vw,2.8rem); margin-bottom:22px; }
+.contact-info p{ color:rgba(250,244,236,0.62); line-height:1.85; margin-bottom:32px; }
+.contact-item{ display:flex; gap:16px; align-items:flex-start; margin-bottom:26px; }
+.contact-item i{ color:var(--gold-light); font-size:1.1rem; margin-top:3px; }
+.contact-item b{ display:block; font-family:'Playfair Display',serif; font-size:1.02rem; margin-bottom:4px; }
+.contact-item span{ color:rgba(250,244,236,0.6); font-size:0.92rem; }
+.social-row{ display:flex; gap:14px; margin-top:34px; }
+.social-row a{
+  width:42px; height:42px; border-radius:50%; border:1px solid rgba(250,244,236,0.25);
+  display:flex; align-items:center; justify-content:center; transition:all .35s ease;
+}
+.social-row a:hover{ background:var(--gold); border-color:var(--gold); color:var(--white); transform:translateY(-4px); }
+.map-block{
+  height:100%; min-height:420px; border-radius:8px; position:relative; overflow:hidden;
+  background:
+    linear-gradient(rgba(35,10,18,0.75), rgba(35,10,18,0.88)),
+    repeating-linear-gradient(45deg, rgba(250,244,236,0.03) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(-45deg, rgba(250,244,236,0.03) 0 2px, transparent 2px 26px);
+  border:1px solid rgba(250,244,236,0.12);
+  display:flex; align-items:center; justify-content:center;
+}
+.map-pin{ text-align:center; }
+.map-pin i{ font-size:2.4rem; color:var(--gold-light); animation:pinBounce 2.4s ease infinite; }
+.map-pin p{ margin-top:14px; color:rgba(250,244,236,0.7); font-size:0.9rem; }
+@keyframes pinBounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+
+/* ===================== FOOTER ===================== */
+footer{ background:#2A0D16; color:rgba(250,244,236,0.7); padding:80px 0 30px; }
+.footer-grid{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1.2fr; gap:50px; padding-bottom:44px; border-bottom:1px solid rgba(250,244,236,0.08); }
+.footer-logo{ font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--cream); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.footer-logo i{ color:var(--gold-light); }
+.footer-grid h4{ color:var(--cream); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px; }
+.footer-grid p, .footer-grid li{ font-size:0.9rem; line-height:2.1; color:rgba(250,244,236,0.55); }
+.footer-grid ul a:hover{ color:var(--gold-light); }
+.newsletter{ display:flex; margin-top:10px; border:1px solid rgba(250,244,236,0.2); border-radius:4px; overflow:hidden; }
+.newsletter input{ flex:1; background:transparent; border:none; padding:12px 14px; color:var(--cream); font-family:inherit; }
+.newsletter input:focus{ outline:none; }
+.newsletter button{ background:var(--gold); color:var(--white); padding:0 18px; font-size:0.85rem; }
+.foot-bottom{ max-width:1240px; margin:24px auto 0; padding:0 6vw; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.8rem; color:rgba(250,244,236,0.45); }
+
+@media (max-width: 900px){
+  nav.links, .nav-cta{ display:none; }
+  .burger{ display:flex; }
+  .about-grid, .reserve-grid, .contact-grid{ grid-template-columns:1fr; }
+  .menu-grid{ grid-template-columns:1fr 1fr; }
+  .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+  .review-grid{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .form-row{ grid-template-columns:1fr; }
+}
+@media (max-width: 620px){
+  .menu-grid{ grid-template-columns:1fr; }
+  .gallery-grid{ grid-template-columns:1fr 1fr; grid-auto-rows:130px; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .section-pad{ padding:90px 0; }
+  .about-imgs{ height:380px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursorGlow"></div>
+
+<!-- ===================== LOADER ===================== -->
+<div id="loader">
+  <div class="ring" id="loaderRing"></div>
+  <div class="mark" id="loaderMark">
+    <span>S</span><span>a</span><span>f</span><span>f</span><span>r</span><span>o</span><span>n</span>&nbsp;<span>S</span><span>o</span><span>u</span><span>l</span>
+  </div>
+  <div class="sub" id="loaderSub">Fine Indian Dining</div>
+  <div class="bar"><span id="loaderBar"></span></div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar" id="siteNav">
+  <a href="#home" class="logo"><i class="fa-solid fa-mortar-pestle"></i> Saffron Soul</a>
+  <nav class="links">
+    <ul>
+      <li><a href="#about">Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#reserve" class="nav-cta">Reserve</a>
+  <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg-wrap"><div class="hero-bg" id="heroBg"></div></div>
+  <div id="particleField"></div>
+  <svg class="hero-steam" style="left:30%; bottom:30%; width:60px; height:160px;" viewBox="0 0 60 160">
+    <path d="M30 150 Q10 120 32 95 Q54 70 30 40 Q10 15 30 -5"/>
+  </svg>
+  <svg class="hero-steam" style="right:26%; bottom:26%; width:60px; height:160px;" viewBox="0 0 60 160">
+    <path d="M30 150 Q50 120 28 95 Q6 70 30 40 Q50 15 30 -5"/>
+  </svg>
+
+  <div class="hero-content">
+    <span class="eyebrow">Est. 2012 · Modern Indian</span>
+    <h1>
+      <span class="line"><span>Royal flavors,</span></span>
+      <span class="line"><span><em>reimagined.</em></span></span>
+    </h1>
+    <p>Where centuries-old spice traditions meet contemporary craft — every dish is composed, plated, and served like a small ceremony.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-gold">View Menu <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#reserve" class="btn btn-line">Reserve a Table</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><div class="line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about section-pad" id="about">
+  <div class="container about-grid">
+    <div class="about-imgs" data-aos="fade-right" data-aos-duration="900">
+      <div class="frame"></div>
+      <img class="img-a" src="https://images.unsplash.com/photo-1633881614907-8587c9b93c2f?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Indian spices">
+      <img class="img-b" src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Butter paneer curry">
+    </div>
+    <div class="about-copy" data-aos="fade-left" data-aos-duration="900">
+      <span class="eyebrow">Our Story</span>
+      <h2>A kitchen built on saffron, patience, and fire.</h2>
+      <p>Saffron Soul began as a single tandoor and a family recipe book. Today, our kitchen still runs on the same principle — every gravy is simmered for hours, every spice is ground the morning it's used, and every plate leaves the pass exactly as it should.</p>
+      <p>We source Kashmiri saffron, Kerala cardamom, and Punjab wheat directly from growers we know by name, then let our chefs do what generations before them have done: cook slowly, and serve with pride.</p>
+      <div class="about-stats">
+        <div class="stat"><b>12+</b><span>Years of Craft</span></div>
+        <div class="stat"><b>60+</b><span>Signature Dishes</span></div>
+        <div class="stat"><b>4.9★</b><span>Guest Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MENU ===================== -->
+<section class="menu section-pad" id="menu">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">Signature Menu</span>
+      <h2>Crafted with fire, spice &amp; patience</h2>
+      <p>A selection of our most-loved dishes — each one built slowly in the kitchen and served exactly the way it should be.</p>
+    </div>
+
+    <div class="menu-filters" data-aos="fade-up">
+      <button class="mf-btn active" data-filter="all">All</button>
+      <button class="mf-btn" data-filter="starter">Starters</button>
+      <button class="mf-btn" data-filter="main">Mains</button>
+      <button class="mf-btn" data-filter="dessert">Dessert</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="gallery section-pad" id="gallery">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">From the Pass</span>
+      <h2>A glimpse inside Saffron Soul</h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid" data-aos="fade-up" data-aos-delay="100"></div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="reviews section-pad" id="reviews">
+  <div class="container">
+    <span class="eyebrow" style="display:flex;">Guests Say</span>
+    <h2 data-aos="fade-up">Every table leaves with a story</h2>
+    <div class="review-grid">
+      <div class="review-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="review-stars">★★★★★</div>
+        <p>"Genuinely the most premium Indian dining room I've sat in. Warm light, quiet service, and a biryani worth the wait."</p>
+        <div class="review-person">
+          <div class="review-avatar">R</div>
+          <div><div class="review-name">Rhea Malhotra</div><div class="review-role">Food Blogger</div></div>
+        </div>
+      </div>
+      <div class="review-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="review-stars">★★★★★</div>
+        <p>"The butter paneer is the best I've had outside my own kitchen. Rich, balanced, and never too heavy."</p>
+        <div class="review-person">
+          <div class="review-avatar">A</div>
+          <div><div class="review-name">Aditya Rao</div><div class="review-role">Regular Guest</div></div>
+        </div>
+      </div>
+      <div class="review-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="review-stars">★★★★★</div>
+        <p>"Booked for an anniversary. The paneer tikka sizzled at the table and the gulab jamun was the perfect finish."</p>
+        <div class="review-person">
+          <div class="review-avatar">S</div>
+          <div><div class="review-name">Simran &amp; Karan</div><div class="review-role">Anniversary Dinner</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESERVATION ===================== -->
+<section class="reserve section-pad" id="reserve">
+  <div class="container reserve-grid">
+    <div class="reserve-art" data-aos="fade-right">
+      <img src="https://images.unsplash.com/photo-1559528896-c5310744cce8?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Chicken biryani">
+      <p class="quote">"Come as guests, leave as family."</p>
+    </div>
+    <form class="reserve-form" id="reserveForm" data-aos="fade-left">
+      <span class="eyebrow">Book a Table</span>
+      <h2 style="font-size:1.9rem; margin-bottom:26px;">Reserve Your Evening</h2>
+      <div class="form-row">
+        <div class="field"><label>Full Name</label><input type="text" required placeholder="Your name"></div>
+        <div class="field"><label>Phone</label><input type="tel" required placeholder="+91 00000 00000"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Date</label><input type="date" required></div>
+        <div class="field"><label>Time</label><input type="time" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Guests</label>
+          <select required>
+            <option value="">Select</option>
+            <option>1–2 Guests</option><option>3–4 Guests</option><option>5–8 Guests</option><option>8+ Guests</option>
+          </select>
+        </div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+      </div>
+      <div class="field"><label>Special Requests</label><textarea rows="3" placeholder="Anniversary, dietary needs, seating preference…"></textarea></div>
+      <button type="submit" class="btn btn-gold reserve-submit">Confirm Reservation <i class="fa-solid fa-utensils"></i></button>
+      <p class="form-note">We'll confirm by phone within 2 hours. Tables held for 15 minutes past reservation time.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact section-pad" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info" data-aos="fade-right">
+      <span class="eyebrow">Find Us</span>
+      <h2>Visit Saffron Soul</h2>
+      <p>Nestled in the heart of the city, our dining room is open every evening for guests who like their food thoughtful and their pace unhurried.</p>
+      <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><b>Address</b><span>22 Heritage Avenue, Ellisbridge, Ahmedabad, Gujarat</span></div></div>
+      <div class="contact-item"><i class="fa-solid fa-clock"></i><div><b>Hours</b><span>Tue – Sun · 12:30pm – 3:30pm &amp; 7pm – 11:30pm</span></div></div>
+      <div class="contact-item"><i class="fa-solid fa-phone"></i><div><b>Phone</b><span>+91 98765 43210</span></div></div>
+      <div class="contact-item"><i class="fa-solid fa-envelope"></i><div><b>Email</b><span>hello@saffronsoul.in</span></div></div>
+      <div class="social-row">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div data-aos="fade-left">
+      <div class="map-block">
+        <div class="map-pin"><i class="fa-solid fa-location-dot"></i><p>22 Heritage Avenue, Ahmedabad</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><i class="fa-solid fa-mortar-pestle"></i> Saffron Soul</div>
+        <p>Modern Indian fine dining — honest spice, patient fire, unhurried hospitality.</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Your email">
+          <button id="subscribeBtn">Join</button>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#reserve">Reservations</a></li>
+          <li><a href="#contact">Directions</a></li>
+          <li><a href="#contact">Private Dining</a></li>
+          <li><a href="#contact">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>22 Heritage Avenue<br>Ellisbridge, Ahmedabad</p>
+        <p>+91 98765 43210<br>hello@saffronsoul.in</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Saffron Soul. All rights reserved.</span>
+    <span>Crafted with saffron, fire &amp; patience.</span>
+  </div>
+</footer>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastText">Done</span></div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+<script>
+/* =====================================================================
+   DATA — Menu
+===================================================================== */
+const dishes = [
+  {
+    id:'paneer', name:'Butter Paneer Makhani', category:'main', price:'₹460',
+    desc:'Cottage cheese cubes simmered in a velvet tomato-cashew gravy, finished with butter and cream.',
+    tags:['Vegetarian',"Chef's Pick",'Rich'],
+    img:'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?fm=jpg&q=80&w=1100&auto=format&fit=crop'
+  },
+  {
+    id:'biryani', name:'Hyderabadi Dum Biryani', category:'main', price:'₹520',
+    desc:'Long-grain basmati layered with saffron, fried onions and slow-cooked meat, sealed and steamed on dum.',
+    tags:['Signature','Saffron','Serves 1'],
+    img:'https://images.unsplash.com/photo-1559528896-c5310744cce8?fm=jpg&q=80&w=1100&auto=format&fit=crop'
+  },
+  {
+    id:'burger', name:'Tandoori Spice Burger', category:'main', price:'₹380',
+    desc:'A double-ground patty rubbed in tandoori masala, smoked cheddar, pickled onion and mint mayo.',
+    tags:['Fusion','Beef','House Favourite'],
+    img:'https://images.unsplash.com/photo-1546441471-c81f0586d0a9?fm=jpg&q=80&w=1100&auto=format&fit=crop'
+  },
+  {
+    id:'pizza', name:'Paneer Tikka Pizza', category:'main', price:'₹420',
+    desc:'Wood-fired sourdough base, tikka-marinated paneer, bell peppers and a cool mint drizzle.',
+    tags:['Fusion','Vegetarian','Wood-fired'],
+    img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?fm=jpg&q=80&w=1100&auto=format&fit=crop'
+  },
+  {
+    id:'tikka', name:'Paneer Tikka Skewers', category:'starter', price:'₹340',
+    desc:'Charcoal-grilled paneer, peppers and onion, marinated overnight in yogurt and Kashmiri chilli.',
+    tags:['Starter','Smoky','Vegetarian'],
+    img:'https://images.unsplash.com/photo-1666001120694-3ebe8fd207be?fm=jpg&q=80&w=1100&auto=format&fit=crop'
+  },
+  {
+    id:'jamun', name:'Warm Gulab Jamun', category:'dessert', price:'₹220',
+    desc:'Milk-solid dumplings, deep-fried golden and soaked in rose-cardamom syrup, served warm.',
+    tags:['Dessert','Contains Nuts','Serves 2'],
+    img:'https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?fm=jpg&q=80&w=1100&auto=format&fit=crop'
+  }
+];
+
+/* =====================================================================
+   LOADER
+===================================================================== */
+window.addEventListener('load', () => {
+  const tl = gsap.timeline();
+  tl.to('#loaderRing', { opacity:1, scale:1.4, duration:1.2, ease:'power2.out' })
+    .to('#loaderMark span', { y:'0%', duration:0.9, stagger:0.045, ease:'power4.out' }, 0.1)
+    .to('#loaderSub', { opacity:1, duration:0.6 }, '-=0.4')
+    .to('#loaderBar span', { width:'100%', duration:1.1, ease:'power2.inOut' }, '-=0.3')
+    .to('#loader', { yPercent:-100, duration:0.9, ease:'power4.inOut', delay:0.2 })
+    .set('#loader', { display:'none' })
+    .call(runHeroIntro);
+});
+
+function runHeroIntro(){
+  gsap.to('.hero h1 .line span', { y:'0%', duration:1.1, stagger:0.12, ease:'power4.out' });
+  gsap.fromTo('.hero .eyebrow', { opacity:0, y:14 }, { opacity:1, y:0, duration:0.8, delay:0.1 });
+  gsap.fromTo('.hero p', { opacity:0, y:18 }, { opacity:1, y:0, duration:0.9, delay:0.6 });
+  gsap.fromTo('.hero-ctas', { opacity:0, y:18 }, { opacity:1, y:0, duration:0.9, delay:0.85 });
+  gsap.fromTo('.hero-scroll', { opacity:0 }, { opacity:0.7, duration:1, delay:1.2 });
+}
+
+/* =====================================================================
+   AOS INIT
+===================================================================== */
+AOS.init({ duration:900, once:true, easing:'ease-out-cubic', offset:80 });
+
+/* =====================================================================
+   CURSOR GLOW
+===================================================================== */
+let mx=window.innerWidth/2, my=window.innerHeight/2, gx=mx, gy=my;
+window.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; });
+function glowLoop(){
+  gx += (mx-gx)*0.12; gy += (my-gy)*0.12;
+  document.getElementById('cursorGlow').style.transform = `translate(${gx}px, ${gy}px) translate(-50%,-50%)`;
+  requestAnimationFrame(glowLoop);
+}
+glowLoop();
+
+/* =====================================================================
+   NAVBAR + BURGER
+===================================================================== */
+const navEl = document.getElementById('siteNav');
+window.addEventListener('scroll', ()=> navEl.classList.toggle('scrolled', window.scrollY > 60));
+document.getElementById('burgerBtn').addEventListener('click', ()=>{
+  document.querySelector('nav.links').classList.toggle('open');
+});
+
+/* =====================================================================
+   HERO PARALLAX + PARTICLES
+===================================================================== */
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  gsap.to('#heroBg', { y: y*0.35, duration:0.4, ease:'none', overwrite:'auto' });
+});
+
+const particleField = document.getElementById('particleField');
+for(let i=0;i<34;i++){
+  const p = document.createElement('div');
+  p.className='particle';
+  const size = 2 + Math.random()*4;
+  p.style.width=size+'px'; p.style.height=size+'px';
+  p.style.left = Math.random()*100+'%';
+  p.style.top = Math.random()*100+'%';
+  p.style.opacity = 0.15 + Math.random()*0.4;
+  particleField.appendChild(p);
+  gsap.to(p, {
+    y: `-=${40+Math.random()*80}`,
+    x: `+=${(Math.random()-0.5)*60}`,
+    duration: 6+Math.random()*8,
+    repeat:-1, yoyo:true, ease:'sine.inOut',
+    delay: Math.random()*4
+  });
+}
+gsap.set('.hero-steam path', { strokeDasharray:400, strokeDashoffset:400 });
+gsap.to('.hero-steam path', { strokeDashoffset:0, duration:4, repeat:-1, ease:'sine.inOut', delay:1 });
+
+/* =====================================================================
+   RENDER MENU (static cards — no click animation)
+===================================================================== */
+const menuGrid = document.getElementById('menuGrid');
+function renderMenu(filter){
+  menuGrid.innerHTML = '';
+  dishes.filter(d=> filter==='all' || d.category===filter).forEach((d,i)=>{
+    const card = document.createElement('div');
+    card.className = 'dish-card';
+    card.setAttribute('data-aos','fade-up');
+    card.setAttribute('data-aos-delay', (i*80).toString());
+    card.innerHTML = `
+      <div class="dish-media">
+        <img src="${d.img}" alt="${d.name}">
+      </div>
+      <div class="dish-body">
+        <div class="dish-top"><h3>${d.name}</h3><span class="dish-price">${d.price}</span></div>
+        <p>${d.desc}</p>
+        <div class="dish-tags">${d.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      </div>`;
+    menuGrid.appendChild(card);
+  });
+  AOS.refreshHard();
+}
+renderMenu('all');
+document.querySelectorAll('.mf-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.mf-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(btn.dataset.filter);
+  });
+});
+
+/* =====================================================================
+   RENDER GALLERY
+===================================================================== */
+const galleryData = [
+  { img:dishes[1].img, label:'Dum Biryani', cls:'g-wide' },
+  { img:dishes[0].img, label:'Butter Paneer', cls:'' },
+  { img:'https://images.unsplash.com/photo-1774989423979-6a7bf5add3f0?fm=jpg&q=80&w=900&auto=format&fit=crop', label:'The Dining Room', cls:'g-tall' },
+  { img:dishes[4].img, label:'Paneer Tikka', cls:'' },
+  { img:dishes[5].img, label:'Gulab Jamun', cls:'' },
+  { img:'https://images.unsplash.com/photo-1633881614907-8587c9b93c2f?fm=jpg&q=80&w=900&auto=format&fit=crop', label:'Spice Table', cls:'g-wide' },
+  { img:dishes[3].img, label:'Paneer Tikka Pizza', cls:'' },
+  { img:dishes[2].img, label:'Tandoori Burger', cls:'' }
+];
+const galleryGrid = document.getElementById('galleryGrid');
+galleryData.forEach(g=>{
+  const item = document.createElement('div');
+  item.className = 'g-item ' + g.cls;
+  item.setAttribute('data-label', g.label);
+  item.innerHTML = `<img src="${g.img}" alt="${g.label}">`;
+  galleryGrid.appendChild(item);
+});
+
+/* =====================================================================
+   RESERVATION FORM + NEWSLETTER (toast feedback)
+===================================================================== */
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=> toast.classList.remove('show'), 3200);
+}
+document.getElementById('reserveForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  showToast('Reservation request received — we will call to confirm shortly.');
+  this.reset();
+});
+document.getElementById('subscribeBtn').addEventListener('click', ()=> showToast('Subscribed! Welcome to Saffron Soul.'));
+</script>
+</body>
+</html>
